@@ -17,6 +17,7 @@ import {
   Share2,
   XCircle,
 } from 'lucide-react';
+import { downloadPdfReport, type PdfReportSection } from '@/lib/seogram/client/pdf';
 import type {
   AuditCheckResult,
   AuditIssue,
@@ -90,13 +91,13 @@ export const Chip = styled.span<{ $tone?: 'success' | 'warn' | 'neutral' }>`
   border-radius: 999px;
   border: 1px solid
     ${({ theme, $tone }) =>
-      $tone === 'success'
-        ? 'rgba(22, 163, 74, 0.28)'
-        : $tone === 'warn'
-          ? 'rgba(234, 88, 12, 0.28)'
-          : theme.mode === 'dark'
-            ? 'rgba(255, 255, 255, 0.1)'
-            : 'rgba(0, 0, 0, 0.08)'};
+    $tone === 'success'
+      ? 'rgba(22, 163, 74, 0.28)'
+      : $tone === 'warn'
+        ? 'rgba(234, 88, 12, 0.28)'
+        : theme.mode === 'dark'
+          ? 'rgba(255, 255, 255, 0.1)'
+          : 'rgba(0, 0, 0, 0.08)'};
   background: ${({ theme, $tone }) =>
     $tone === 'success'
       ? 'rgba(22, 163, 74, 0.08)'
@@ -118,7 +119,7 @@ export const Chip = styled.span<{ $tone?: 'success' | 'warn' | 'neutral' }>`
 export const Panel = styled.section<{ $flush?: boolean }>`
   border: 1px solid
     ${({ theme }) =>
-      theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
+    theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
   border-radius: 16px;
   background: ${({ theme }) =>
     theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.72)' : 'rgba(255, 255, 255, 0.78)'};
@@ -137,7 +138,7 @@ export const Panel = styled.section<{ $flush?: boolean }>`
 
   &:hover {
     border-color: ${({ theme }) =>
-      theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.14)'};
+    theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.14)'};
   }
 
   @media (min-width: 768px) {
@@ -176,6 +177,18 @@ export const Grid = styled.div<{ $min?: string; $gap?: string }>`
 
   @media (min-width: 640px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    & > div:has(> button[type='submit']),
+    & > div:has(> button[type='button']) {
+      justify-content: flex-start !important;
+      align-self: start !important;
+      padding-top: 22px;
+    }
+
+    & > div > button[type='submit'],
+    & > div > button[type='button'] {
+      height: 42px;
+    }
   }
 
   @media (min-width: 900px) {
@@ -191,11 +204,22 @@ export const FormGrid = styled.div<{ $cols?: number }>`
 
   @media (min-width: 640px) {
     grid-template-columns: ${({ $cols }) =>
-      $cols === 2 ? 'repeat(2, minmax(0, 1fr))' : `repeat(${$cols ?? 1}, minmax(0, 1fr))`};
+    $cols === 2 ? 'repeat(2, minmax(0, 1fr))' : `repeat(${$cols ?? 1}, minmax(0, 1fr))`};
 
     & > button[type='submit'],
     & > button[type='button'] {
       margin-top: 22px;
+      height: 42px;
+    }
+
+    & > div:has(> button[type='submit']),
+    & > div:has(> button[type='button']) {
+      align-self: start !important;
+      padding-top: 22px;
+    }
+
+    & > div > button[type='submit'],
+    & > div > button[type='button'] {
       height: 42px;
     }
   }
@@ -1232,6 +1256,22 @@ export function ReportActions({
     }
   };
 
+  const handleDownloadPdf = () => {
+    const baseName = filename.replace(/\.[^.]+$/, '');
+    const sections: PdfReportSection[] = [
+      {
+        heading: 'Report Summary',
+        lines: json
+          ? Object.entries(json as Record<string, unknown>).map(([k, v]) => {
+            const val = typeof v === 'object' && v !== null ? JSON.stringify(v).slice(0, 140) : String(v);
+            return `${k}: ${val}`;
+          })
+          : content.split('\n').slice(0, 40),
+      },
+    ];
+    downloadPdfReport(`${baseName}.pdf`, `SEOGram Report: ${baseName}`, typeof window !== 'undefined' ? window.location.href : '', sections);
+  };
+
   return (
     <ActionRow>
       <GhostButton type="button" onClick={handleCopy}>
@@ -1250,8 +1290,11 @@ export function ReportActions({
         {shared ? <Check size={13} /> : <Share2 size={13} />}
         {shared ? 'Link copied' : 'Share'}
       </GhostButton>
+      <GhostButton type="button" onClick={handleDownloadPdf}>
+        <Download size={13} /> Download PDF
+      </GhostButton>
       <GhostButton type="button" onClick={() => (onPrint ? onPrint() : window.print())}>
-        <Printer size={13} /> Print / Save PDF
+        <Printer size={13} /> Print
       </GhostButton>
     </ActionRow>
   );
