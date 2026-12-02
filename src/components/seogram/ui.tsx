@@ -1286,15 +1286,9 @@ export function ReportActions({
           <Download size={13} /> CSV
         </GhostButton>
       ) : null}
-      <GhostButton type="button" onClick={handleShare}>
-        {shared ? <Check size={13} /> : <Share2 size={13} />}
-        {shared ? 'Link copied' : 'Share'}
-      </GhostButton>
-      <GhostButton type="button" onClick={handleDownloadPdf}>
-        <Download size={13} /> Download PDF
-      </GhostButton>
       <GhostButton type="button" onClick={() => (onPrint ? onPrint() : window.print())}>
-        <Printer size={13} /> Print
+        <Share2 size={13} />
+        Share
       </GhostButton>
     </ActionRow>
   );
