@@ -161,11 +161,20 @@ const guides = [
     ],
   },
   {
-    title: '11. Reports & Learning Centre',
-    href: '/seogram/reports',
-    summary: 'Review saved reports, print/save as PDF, and learn every SEO concept.',
+    title: '11. SEO Utilities',
+    href: '/seogram/utilities',
+    summary: 'Inspect HTTP headers, redirect chains, SERP snippets, and URL parameters.',
     steps: [
-      'Open Reports to view recent audits and export them as JSON, CSV, or Print / Save PDF.',
+      'Choose a utility tab (Headers, Redirects, SERP Preview, or URL Inspector).',
+      'Enter the target URL and run the check to see live server responses.',
+    ],
+  },
+  {
+    title: '12. Reports & Learning Centre',
+    href: '/seogram/reports',
+    summary: 'Review saved reports, share/print as PDF, and learn every SEO concept.',
+    steps: [
+      'Open Reports to view recent audits and export them as JSON, CSV, or Share/Print as PDF.',
       'Visit Learn (/seogram/learn) to understand what each metric means and how to fix issues.',
     ],
   },

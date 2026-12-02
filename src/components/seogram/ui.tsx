@@ -122,7 +122,7 @@ export const Panel = styled.section<{ $flush?: boolean }>`
     theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
   border-radius: 16px;
   background: ${({ theme }) =>
-    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.72)' : 'rgba(255, 255, 255, 0.78)'};
+    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.78)' : 'rgba(255, 255, 255, 0.85)'};
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: ${({ theme }) =>
@@ -145,6 +145,10 @@ export const Panel = styled.section<{ $flush?: boolean }>`
 
   @media (min-width: 768px) {
     padding: ${({ $flush }) => ($flush ? '0' : '28px')};
+  }
+
+  & & {
+    background: ${({ theme }) => (theme.mode === 'dark' ? '#141414' : '#FFFFFF')};
   }
 `;
 
@@ -1312,6 +1316,7 @@ function downloadLocal(filename: string, content: string, mimeType: string) {
 export const ToolLinkCard = styled(Link)`
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: 10px;
   padding: 24px;
   border: 1px solid
@@ -1319,16 +1324,15 @@ export const ToolLinkCard = styled(Link)`
       theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
   border-radius: 16px;
   background: ${({ theme }) =>
-    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.72)' : 'rgba(255, 255, 255, 0.78)'};
+    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.78)' : 'rgba(255, 255, 255, 0.85)'};
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: ${({ theme }) =>
-    theme.mode === 'dark'
-      ? '0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
-      : '0 8px 32px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)'};
   text-decoration: none;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  min-height: 185px;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+  min-height: 220px;
 
   .icon {
     width: 36px;
@@ -1340,7 +1344,7 @@ export const ToolLinkCard = styled(Link)`
     background: ${({ theme }) => theme.colors.surface};
     border: 1px solid ${({ theme }) => theme.colors.border};
     color: ${({ theme }) => theme.colors.text};
-    margin-bottom: 4px;
+    margin-bottom: auto;
     transition: all 0.2s ease;
   }
 
@@ -1361,10 +1365,13 @@ export const ToolLinkCard = styled(Link)`
   }
 
   &:hover {
-    border-color: ${({ theme }) =>
-      theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.18)'};
-    transform: translateY(-3px);
-    box-shadow: ${({ theme }) => theme.shadows.cardHover};
+    border-color: rgba(234, 88, 12, 0.45);
+    transform: translateY(-2px);
+  }
+
+  &:hover .icon {
+    border-color: rgba(22, 163, 74, 0.4);
+    color: #16A34A;
   }
 `;
 

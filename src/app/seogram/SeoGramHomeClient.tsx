@@ -138,7 +138,7 @@ const SectionHead = styled.div`
 
 const SectionTitle = styled.h2`
   font-family: ${({ theme }) => theme.fonts.display};
-  font-size: clamp(19px, 3vw, 25px);
+  font-size: clamp(22px, 3.2vw, 28px);
   letter-spacing: -0.035em;
   font-weight: 600;
   margin: 0;
@@ -146,11 +146,12 @@ const SectionTitle = styled.h2`
 `;
 
 const SectionLead = styled.p`
-  margin: 4px 0 0;
-  font-size: 11.5px;
-  line-height: 1.6;
+  font-family: ${({ theme }) => theme.fonts.sans};
+  margin: 6px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.colors.textMuted};
-  max-width: 620px;
+  max-width: 680px;
 `;
 
 const PrimaryCta = styled(Link)`
@@ -351,34 +352,44 @@ export function SeoGramHomeClient({ providers }: { providers: ProviderStatus }) 
               <SectionLead>Every tool explains what it measures, how to read the result, and what to change. The score is a starting point, not a verdict.</SectionLead>
             </div>
           </SectionHead>
-          <Grid $min="230px">
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
             {[
-              { icon: ShieldCheck, title: 'Safe by default', text: 'SSRF protection, DNS validation, redirect checks, request caps, response limits, timeouts, caching, and rate limits on every expensive route.' },
-              { icon: Search, title: 'Evidence, not vibes', text: 'Checks report the measured value and the affected pages. Missing provider data is shown as unavailable, never filled with a plausible-looking number.' },
-              { icon: BookOpen, title: 'SEO education included', text: 'Plain-English explanations cover what a signal is, why it matters, how it is measured, how to interpret it, and how to improve it.' },
-              { icon: BarChart3, title: 'Exports that work', text: 'Copy JSON, download CSV, or print a clean report. Saved audits stay in your browser; no account and no server-side report database.' },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} style={{ border: '1px solid var(--seogram-border)', borderRadius: 10, padding: 15 }}>
-                  <Icon size={17} style={{ opacity: 0.7 }} />
-                  <div style={{ fontSize: 12.5, fontWeight: 650, marginTop: 9 }}>{item.title}</div>
-                  <div style={{ fontSize: 11.5, lineHeight: 1.65, color: 'var(--seogram-secondary)', marginTop: 4 }}>{item.text}</div>
+              { step: '01', accent: '#16A34A', title: 'Safe by default', text: 'SSRF protection, DNS validation, redirect checks, request caps, response limits, timeouts, caching, and rate limits on every expensive route.' },
+              { step: '02', accent: '#EA580C', title: 'Evidence, not vibes', text: 'Checks report the measured value and the affected pages. Missing provider data is shown as unavailable, never filled with a plausible-looking number.' },
+              { step: '03', accent: '#71717A', title: 'SEO education included', text: 'Plain-English explanations cover what a signal is, why it matters, how it is measured, how to interpret it, and how to improve it.' },
+              { step: '04', accent: '#16A34A', title: 'Exports that work', text: 'Copy JSON, download CSV, or share/print a clean report. Saved audits stay in your browser; no account and no server-side report database.' },
+            ].map((item, idx) => (
+              <div
+                key={item.title}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '48px 1fr',
+                  gap: 16,
+                  alignItems: 'start',
+                  padding: '20px 0',
+                  borderTop: idx === 0 ? 'none' : '1px solid var(--seogram-border)',
+                }}
+              >
+                <div style={{ fontSize: 14, fontWeight: 700, color: item.accent, letterSpacing: '0.06em', paddingTop: 2 }}>
+                  {item.step}
                 </div>
-              );
-            })}
-          </Grid>
+                <div>
+                  <div style={{ fontSize: 17, fontWeight: 650, letterSpacing: '-0.015em' }}>{item.title}</div>
+                  <div style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--seogram-secondary)', marginTop: 6, maxWidth: 740 }}>{item.text}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section>
-          <Panel>
-            <PanelHeader>
-              <div>
-                <PanelTitle>Start here</PanelTitle>
-                <PanelDescription>New to SEO? Learn the concepts first. In a hurry? Run the audit, then read the explanations inside each issue.</PanelDescription>
-              </div>
-              <SecondaryCta href="/seogram/learn" style={{ height: 34, fontSize: 11.5 }}>Open the learning hub <ArrowRight size={12} /></SecondaryCta>
-            </PanelHeader>
+          <SectionHead>
+            <div>
+              <SectionTitle>Start here</SectionTitle>
+              <SectionLead>New to SEO? Learn the concepts first. In a hurry? Run the audit, then read the explanations inside each issue.</SectionLead>
+            </div>
+            <SecondaryCta href="/seogram/learn" style={{ height: 34, fontSize: 11.5 }}>Open the learning hub <ArrowRight size={12} /></SecondaryCta>
+          </SectionHead>
             <LearnPanel
               title="How to use SEOGram honestly"
               items={[
@@ -411,7 +422,6 @@ export function SeoGramHomeClient({ providers }: { providers: ProviderStatus }) 
                 },
               ]}
             />
-          </Panel>
         </Section>
 
         <div style={{ height: 40 }} />

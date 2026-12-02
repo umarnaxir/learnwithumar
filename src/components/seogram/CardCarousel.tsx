@@ -63,13 +63,13 @@ const NavBtn = styled.button`
 
 const Track = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 4px 2px 10px;
+  padding: 4px 0 6px;
 
   &::-webkit-scrollbar {
     display: none;
@@ -80,11 +80,11 @@ const Track = styled.div`
     scroll-snap-align: start;
 
     @media (min-width: 640px) {
-      flex: 0 0 calc((100% - 16px) / 2);
+      flex: 0 0 calc((100% - 12px) / 2);
     }
 
     @media (min-width: 960px) {
-      flex: 0 0 calc((100% - 32px) / 3);
+      flex: 0 0 calc((100% - 24px) / 3);
     }
   }
 `;

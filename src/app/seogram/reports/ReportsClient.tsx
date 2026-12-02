@@ -34,10 +34,6 @@ const ReportsLayoutGrid = styled.div`
   grid-template-columns: 1fr;
   gap: 20px;
   align-items: start;
-
-  @media (min-width: 960px) {
-    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
-  }
 `;
 
 function reportCsv(result: AuditResult): string {
