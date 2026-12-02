@@ -184,8 +184,11 @@ const NavItemLink = styled(Link)<{ $isActive?: boolean }>`
 const SearchTriggerButton = styled.button`
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 5px 9px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 8px;
   background-color: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
@@ -194,6 +197,12 @@ const SearchTriggerButton = styled.button`
   font-weight: 500;
   transition: all 0.15s ease;
   cursor: pointer;
+
+  @media (min-width: 640px) {
+    width: auto;
+    height: 32px;
+    padding: 5px 9px;
+  }
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.borderHover};
@@ -228,14 +237,19 @@ const ThemeToggleBtn = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
   background-color: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
   color: ${({ theme }) => theme.colors.textSecondary};
   cursor: pointer;
   transition: all 0.15s ease;
+
+  @media (min-width: 640px) {
+    width: 32px;
+    height: 32px;
+  }
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.borderHover};
@@ -306,12 +320,14 @@ const HamburgerButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 8px;
   color: ${({ theme }) => theme.colors.text};
   cursor: pointer;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
 
   &:hover {
     background-color: ${({ theme }) => theme.colors.surface};
@@ -339,22 +355,17 @@ const MobileMenuBackdrop = styled.div<{ $isOpen: boolean }>`
 
 const MobileMenuDrawer = styled.div<{ $isOpen: boolean }>`
   position: fixed;
-  top: 72px;
-  left: 12px;
-  right: 12px;
-  max-height: calc(100vh - 90px);
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
   overflow-y: auto;
-  z-index: 999;
+  z-index: 1005;
   background-color: ${({ theme }) => theme.colors.background};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 14px;
-  padding: 12px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  transform: ${({ $isOpen }) =>
-    $isOpen ? 'translateY(0) scale(1)' : 'translateY(-10px) scale(0.98)'};
+  padding: 14px 18px 32px;
+  transform: ${({ $isOpen }) => ($isOpen ? 'translateY(0)' : 'translateY(-100%)')};
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   pointer-events: ${({ $isOpen }) => ($isOpen ? 'auto' : 'none')};
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 
   @media (min-width: 900px) {
     display: none;
@@ -592,61 +603,47 @@ export function SeoGramNav() {
         aria-hidden="true"
       />
 
-      {/* Mobile Menu Drawer */}
+      {/* Full-Screen Mobile Menu */}
       <MobileMenuDrawer $isOpen={isMobileMenuOpen}>
         <Flex
           alignItems="center"
           justifyContent="space-between"
-          mb="8px"
-          pb="8px"
+          mb="16px"
+          pb="12px"
           borderBottom="1px solid"
           borderColor="border"
         >
-          <Text fontSize="11px" fontWeight="700" color="textMuted" letterSpacing="0.06em">
-            SEOGRAM NAVIGATION
-          </Text>
-          <button
-            onClick={() => setIsMobileMenuOpen(false)}
-            aria-label="Close menu"
-            style={{
-              padding: '4px',
-              color: isDark ? '#A1A1AA' : '#888888',
-              display: 'flex',
-              alignItems: 'center',
-              background: 'transparent',
-              border: 'none',
-              cursor: 'pointer',
-            }}
-          >
-            <X size={16} />
-          </button>
-        </Flex>
+          <BrandLogo href="/seogram" onClick={() => setIsMobileMenuOpen(false)}>
+            <LogoBox>
+              <Activity size={16} strokeWidth={2.4} />
+            </LogoBox>
+            <BrandName>SEOGram</BrandName>
+            <BrandTag>Free</BrandTag>
+          </BrandLogo>
 
-        {/* Mobile Theme Toggle Row */}
-        <Flex
-          alignItems="center"
-          justifyContent="space-between"
-          p="8px 10px"
-          mb="8px"
-          borderRadius="8px"
-          bg={isDark ? '#141414' : '#F5F5F5'}
-          border="1px solid"
-          borderColor="border"
-        >
           <Flex alignItems="center" gap="8px">
-            {isDark ? <Moon size={15} /> : <Sun size={15} />}
-            <Text fontSize="12.5px" fontWeight="500">
-              {isDark ? 'Dark Theme' : 'Light Theme'}
-            </Text>
+            <SearchTriggerButton
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsSearchOpen(true);
+              }}
+              aria-label="Search documentation"
+            >
+              <Search size={16} />
+            </SearchTriggerButton>
+            <ThemeToggleBtn
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
+            </ThemeToggleBtn>
+            <HamburgerButton
+              onClick={() => setIsMobileMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              <X size={18} />
+            </HamburgerButton>
           </Flex>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={toggleTheme}
-            style={{ height: '26px', padding: '2px 8px', fontSize: '11px' }}
-          >
-            {isDark ? 'Switch to Light' : 'Switch to Dark'}
-          </Button>
         </Flex>
 
         <Box mb="8px">

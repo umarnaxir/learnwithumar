@@ -129,7 +129,8 @@ export const Panel = styled.section<{ $flush?: boolean }>`
     theme.mode === 'dark'
       ? '0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
       : '0 8px 32px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)'};
-  padding: ${({ $flush }) => ($flush ? '0' : '20px')};
+  padding: ${({ $flush }) => ($flush ? '0' : '24px')};
+  min-height: ${({ $flush }) => ($flush ? 'auto' : '160px')};
   overflow: hidden;
   transition:
     transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
@@ -137,17 +138,19 @@ export const Panel = styled.section<{ $flush?: boolean }>`
     box-shadow 0.22s ease;
 
   &:hover {
+    transform: translateY(-2px);
     border-color: ${({ theme }) =>
-    theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.14)'};
+    theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 0, 0, 0.16)'};
   }
 
   @media (min-width: 768px) {
-    padding: ${({ $flush }) => ($flush ? '0' : '26px')};
+    padding: ${({ $flush }) => ($flush ? '0' : '28px')};
   }
 `;
 
 export const PanelHeader = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
@@ -155,7 +158,7 @@ export const PanelHeader = styled.div`
 `;
 
 export const PanelTitle = styled.h2`
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 650;
   letter-spacing: -0.015em;
   color: ${({ theme }) => theme.colors.text};
@@ -163,11 +166,11 @@ export const PanelTitle = styled.h2`
 `;
 
 export const PanelDescription = styled.p`
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.65;
   color: ${({ theme }) => theme.colors.textMuted};
   margin: 6px 0 0;
-  max-width: 720px;
+  max-width: 740px;
 `;
 
 export const Grid = styled.div<{ $min?: string; $gap?: string }>`
@@ -1309,46 +1312,58 @@ function downloadLocal(filename: string, content: string, mimeType: string) {
 export const ToolLinkCard = styled(Link)`
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 16px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 10px;
-  background: ${({ theme }) => theme.colors.cardBg};
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid
+    ${({ theme }) =>
+      theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
+  border-radius: 16px;
+  background: ${({ theme }) =>
+    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.72)' : 'rgba(255, 255, 255, 0.78)'};
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? '0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+      : '0 8px 32px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)'};
   text-decoration: none;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  min-height: 130px;
+  min-height: 185px;
 
   .icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: ${({ theme }) => theme.colors.surface};
     border: 1px solid ${({ theme }) => theme.colors.border};
     color: ${({ theme }) => theme.colors.text};
-    margin-bottom: 2px;
+    margin-bottom: 4px;
+    transition: all 0.2s ease;
   }
 
   .title {
-    font-size: 12.5px;
+    font-size: 16.5px;
     font-weight: 650;
+    letter-spacing: -0.015em;
     color: ${({ theme }) => theme.colors.text};
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
   }
 
   .desc {
-    font-size: 11.5px;
+    font-size: 14px;
     line-height: 1.6;
     color: ${({ theme }) => theme.colors.textMuted};
   }
 
   &:hover {
-    border-color: ${({ theme }) => theme.colors.primary};
-    transform: translateY(-2px);
+    border-color: ${({ theme }) =>
+      theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.18)'};
+    transform: translateY(-3px);
     box-shadow: ${({ theme }) => theme.shadows.cardHover};
   }
 `;

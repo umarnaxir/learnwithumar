@@ -159,11 +159,14 @@ const NavItemLink = styled(Link) <{ $isActive: boolean }>`
 const SearchTriggerButton = styled.button`
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   background-color: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 6px;
-  padding: 6px 9px;
+  border-radius: 8px;
   font-size: 12px;
   color: ${({ theme }) => theme.colors.textMuted};
   cursor: pointer;
@@ -171,8 +174,11 @@ const SearchTriggerButton = styled.button`
   white-space: nowrap;
   flex-shrink: 0;
 
-  @media (min-width: 480px) {
+  @media (min-width: 640px) {
+    width: auto;
+    height: 32px;
     padding: 5px 10px;
+    border-radius: 6px;
   }
 
   &:hover {
@@ -269,24 +275,15 @@ const MobileMenuBackdrop = styled.div<{ $isOpen: boolean }>`
 
 const MobileMenuDrawer = styled(Box) <{ $isOpen: boolean }>`
   position: fixed;
-  top: 66px;
-  left: 10px;
-  right: 10px;
-  max-width: 600px;
-  margin: 0 auto;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
   background: ${({ theme }) => (theme.mode === 'dark' ? '#0D0D0D' : '#ffffff')};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 12px;
-  box-shadow: ${({ theme }) =>
-    theme.mode === 'dark'
-      ? '0 16px 40px rgba(0, 0, 0, 0.8)'
-      : '0 16px 40px rgba(0, 0, 0, 0.15)'};
   z-index: 1100;
-  padding: 18px;
+  padding: 14px 18px 32px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: calc(100vh - 84px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   transform: ${({ $isOpen }) => ($isOpen ? 'translateY(0)' : 'translateY(-10px)')};
@@ -471,46 +468,39 @@ export function Navbar() {
         aria-hidden="true"
       />
 
-      {/* Mobile Menu Drawer */}
+      {/* Full-Screen Mobile Menu */}
       <MobileMenuDrawer $isOpen={isMobileMenuOpen}>
-        <Flex alignItems="center" justifyContent="space-between" mb="8px" pb="8px" borderBottom="1px solid" borderColor="border">
-          <Text fontSize="11px" fontWeight="700" color="textMuted" letterSpacing="0.06em">
-            PLATFORM NAVIGATION
-          </Text>
-          <button
-            onClick={() => setIsMobileMenuOpen(false)}
-            aria-label="Close menu"
-            style={{ padding: '4px', color: isDark ? '#A1A1AA' : '#888888', display: 'flex', alignItems: 'center' }}
-          >
-            <X size={16} />
-          </button>
-        </Flex>
-
-        {/* Mobile Theme Toggle Row */}
-        <Flex
-          alignItems="center"
-          justifyContent="space-between"
-          p="8px 10px"
-          mb="8px"
-          borderRadius="8px"
-          bg={isDark ? '#141414' : '#F5F5F5'}
-          border="1px solid"
-          borderColor="border"
-        >
+        <Flex alignItems="center" justifyContent="space-between" mb="12px" pb="12px" borderBottom="1px solid" borderColor="border">
+          <BrandLogo href="/" onClick={() => setIsMobileMenuOpen(false)}>
+            <LogoBox>
+              <CodeXml size={16} strokeWidth={2.4} />
+            </LogoBox>
+          </BrandLogo>
           <Flex alignItems="center" gap="8px">
-            {isDark ? <Moon size={15} /> : <Sun size={15} />}
-            <Text fontSize="12.5px" fontWeight="500">
-              {isDark ? 'Dark Theme' : 'Light Theme'}
-            </Text>
+            <SearchTriggerButton
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsSearchOpen(true);
+              }}
+              aria-label="Search documentation"
+            >
+              <Search size={16} />
+            </SearchTriggerButton>
+            <ThemeToggleBtn
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+              style={{ width: '36px', height: '36px' }}
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
+            </ThemeToggleBtn>
+            <HamburgerButton
+              onClick={() => setIsMobileMenuOpen(false)}
+              aria-label="Close menu"
+              style={{ width: '36px', height: '36px' }}
+            >
+              <X size={18} />
+            </HamburgerButton>
           </Flex>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={toggleTheme}
-            style={{ height: '26px', padding: '2px 8px', fontSize: '11px' }}
-          >
-            {isDark ? 'Switch to Light' : 'Switch to Dark'}
-          </Button>
         </Flex>
 
         <Box mb="8px">
