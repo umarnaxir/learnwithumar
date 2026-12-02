@@ -20,6 +20,7 @@ import {
   FolderGit2,
   Sun,
   Moon,
+  Activity,
 } from 'lucide-react';
 
 const NavWrapper = styled.div`
@@ -370,7 +371,7 @@ export function Navbar() {
     { label: 'Full Stack', href: '/full-stack', icon: Code2 },
     { label: 'Digital Marketing', href: '/digital-marketing', icon: TrendingUp },
     { label: 'Documentation', href: '/docs', icon: BookOpen },
-    { label: 'Projects', href: '/projects', icon: FolderGit2 },
+    { label: 'SEOGram', href: '/seogram', icon: Activity },
   ];
 
   const isLinkActive = (href: string) => {

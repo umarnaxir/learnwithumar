@@ -201,6 +201,9 @@ export function Footer() {
                 <FooterLink href="/docs">Global Documentation Hub</FooterLink>
               </li>
               <li>
+                <FooterLink href="/seogram">SEOGram — Free SEO Toolkit</FooterLink>
+              </li>
+              <li>
                 <FooterLink href="/about">About Learn with Umar</FooterLink>
               </li>
               <li>

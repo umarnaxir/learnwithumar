@@ -56,6 +56,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    ...['', '/audit', '/pagespeed', '/on-page', '/keywords', '/backlinks', '/domain', '/competitors', '/local', '/technical', '/utilities', '/generators', '/reports', '/learn'].map(
+      (path) => ({
+        url: `${baseUrl}/seogram${path}`,
+        lastModified: currentDate,
+        changeFrequency: 'weekly' as const,
+        priority: path === '' ? 0.9 : 0.8,
+      })
+    ),
   ];
 
   // Full Stack Modules & Topic Lessons
