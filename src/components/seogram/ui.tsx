@@ -131,9 +131,11 @@ export const Panel = styled.section<{ $flush?: boolean }>`
         theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.82)' : 'rgba(255, 255, 255, 0.86)'} 0%,
       transparent 100%
     ),
+    radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.045) 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.045) 0%, transparent 55%),
     linear-gradient(to right, rgba(255, 107, 53, 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 107, 53, 0.055) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px, 24px 24px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
   background-position: 0 0;
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -1345,9 +1347,11 @@ export const ToolLinkCard = styled(Link)`
         theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.82)' : 'rgba(255, 255, 255, 0.86)'} 0%,
       transparent 100%
     ),
+    radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.045) 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.045) 0%, transparent 55%),
     linear-gradient(to right, rgba(255, 107, 53, 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 107, 53, 0.055) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px, 24px 24px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
   background-position: 0 0;
   box-shadow: ${({ theme }) =>
     theme.mode === 'dark'

@@ -77,11 +77,28 @@ const TOOL_GROUPS = [
 const Hero = styled.section`
   position: relative;
   overflow: hidden;
-  padding: 34px 0 26px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  margin-top: -72px;
+  padding: 112px 0 56px;
+  background: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? `
+        radial-gradient(circle at 18% 20%, rgba(255, 107, 53, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 82% 25%, rgba(139, 92, 246, 0.14) 0%, transparent 52%),
+        #000000
+      `
+      : `
+        radial-gradient(circle at 18% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 52%),
+        radial-gradient(circle at 82% 25%, rgba(139, 92, 246, 0.08) 0%, transparent 54%),
+        #FFFFFF
+      `};
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 
   @media (min-width: 768px) {
-    padding: 46px 0 34px;
+    min-height: 100vh;
+    padding: 132px 0 72px;
   }
 `;
 
@@ -158,19 +175,43 @@ const SectionLead = styled.p`
 `;
 
 const PrimaryCta = styled(Link)`
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   height: 44px;
   padding: 0 19px;
-  border-radius: 8px;
-  background: ${({ theme }) => theme.colors.primary};
+  border-radius: 10px;
+  background: ${({ theme }) =>
+    theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.92)' : 'rgba(15, 15, 18, 0.88)'};
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid ${({ theme }) =>
+    theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.18)'};
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color: ${({ theme }) => theme.colors.textInverse};
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+  }
+
+  &:hover::after {
+    left: 140%;
+  }
 
   &:hover {
     transform: translateY(-1px);
@@ -205,21 +246,193 @@ const CtaRow = styled.div`
   margin-top: 22px;
 `;
 
-function providerTone(configured: boolean, integrated = true) {
-  if (!integrated) return 'info' as const;
-  return configured ? ('pass' as const) : ('warn' as const);
-}
+const FeatureList = styled.div`
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 16px;
+  overflow: hidden;
+  background: ${({ theme }) => (theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.72)' : 'rgba(255, 255, 255, 0.85)')};
+`;
+
+const FeatureRow = styled(Link)`
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  text-decoration: none;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.borderLight};
+  transition: background-color 0.18s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.surface};
+  }
+
+  &:hover .row-icon {
+    border-color: rgba(255, 107, 53, 0.45);
+    color: rgb(255, 107, 53);
+    background: rgba(255, 107, 53, 0.08);
+  }
+
+  .row-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: ${({ theme }) => theme.colors.surface};
+    border: 1px solid ${({ theme }) => theme.colors.border};
+    color: ${({ theme }) => theme.colors.text};
+    transition: all 0.18s ease;
+  }
+
+  .row-title {
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 15px;
+    font-weight: 500;
+    color: ${({ theme }) => theme.colors.text};
+    margin-bottom: 2px;
+  }
+
+  .row-desc {
+    font-size: 13px;
+    color: ${({ theme }) => theme.colors.textMuted};
+    line-height: 1.5;
+  }
+
+  .row-arrow {
+    color: ${({ theme }) => theme.colors.textMuted};
+    opacity: 0.55;
+    transition: transform 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  }
+
+  &:hover .row-arrow {
+    opacity: 1;
+    color: rgb(255, 107, 53);
+    transform: translate(2px, -2px);
+  }
+`;
+
+const UtilityStrip = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 16px;
+  overflow: hidden;
+  background: ${({ theme }) => (theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.72)' : 'rgba(255, 255, 255, 0.85)')};
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+`;
+
+const UtilityItem = styled(Link)`
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  text-decoration: none;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.borderLight};
+  transition: background-color 0.18s ease;
+
+  @media (min-width: 768px) {
+    &:nth-child(odd) {
+      border-right: 1px solid ${({ theme }) => theme.colors.borderLight};
+    }
+    &:nth-last-child(-n + 2) {
+      border-bottom: none;
+    }
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.surface};
+  }
+
+  .u-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 107, 53, 0.08);
+    border: 1px solid rgba(255, 107, 53, 0.22);
+    color: rgb(255, 107, 53);
+  }
+
+  .u-title {
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 15px;
+    font-weight: 500;
+    color: ${({ theme }) => theme.colors.text};
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .u-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+`;
+
+
 
 export function SeoGramHomeClient({ providers }: { providers: ProviderStatus }) {
   return (
-    <ToolPage>
+    <ToolPage style={{ paddingTop: 0 }}>
       <Hero>
         <HeroGraphBackground />
         <Container style={{ position: 'relative', zIndex: 1 }}>
           <HeroGrid>
             <div>
               <Eyebrow>SEOGram · Free SEO toolkit</Eyebrow>
-              <PageTitle>SEO tools that show their work.</PageTitle>
+              <PageTitle>
+                SEO tools that
+                <br />
+                <span
+                  style={{
+                    display: 'inline-block',
+                    paddingLeft: 'clamp(20px, 5vw, 64px)',
+                    position: 'relative',
+                  }}
+                >
+                  show their work.
+                  <svg
+                    viewBox="0 0 320 18"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      left: 'clamp(20px, 5vw, 64px)',
+                      right: 0,
+                      bottom: '-8px',
+                      width: 'calc(100% - clamp(20px, 5vw, 64px))',
+                      height: '12px',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    <path
+                      d="M4 13 C 85 3, 215 3, 316 11"
+                      stroke="rgb(255, 107, 53)"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </PageTitle>
               <PageLead>
                 Crawl real websites, measure real pages, and learn why each result matters. SEOGram combines audits, technical checks, PageSpeed data, keyword research, and generators in one free toolkit.
                 Proprietary metrics stay unavailable until a supported provider is connected. Nothing is guessed.
@@ -251,7 +464,7 @@ export function SeoGramHomeClient({ providers }: { providers: ProviderStatus }) 
       </Hero>
 
       <Container>
-        {TOOL_GROUPS.map((group) => (
+        {TOOL_GROUPS.map((group, idx) => (
           <Section key={group.title}>
             <SectionHead>
               <div>
@@ -259,95 +472,55 @@ export function SeoGramHomeClient({ providers }: { providers: ProviderStatus }) 
                 <SectionLead>{group.description}</SectionLead>
               </div>
             </SectionHead>
-            <CardCarousel>
-              {group.tools.map((tool) => {
-                const Icon = tool.icon;
-                return (
-                  <ToolLinkCard key={tool.href} href={tool.href}>
-                    <span className="icon"><Icon size={15} /></span>
-                    <span className="title">{tool.label} <ArrowUpRight size={12} style={{ opacity: 0.4 }} /></span>
-                    <span className="desc">{tool.description}</span>
-                  </ToolLinkCard>
-                );
-              })}
-            </CardCarousel>
+            {idx === 0 && (
+              <CardCarousel>
+                {group.tools.map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <ToolLinkCard key={tool.href} href={tool.href}>
+                      <span className="icon"><Icon size={15} /></span>
+                      <span className="title">{tool.label} <ArrowUpRight size={12} style={{ opacity: 0.4 }} /></span>
+                      <span className="desc">{tool.description}</span>
+                    </ToolLinkCard>
+                  );
+                })}
+              </CardCarousel>
+            )}
+            {idx === 1 && (
+              <FeatureList>
+                {group.tools.map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <FeatureRow key={tool.href} href={tool.href}>
+                      <span className="row-icon"><Icon size={16} /></span>
+                      <div>
+                        <div className="row-title">{tool.label}</div>
+                        <div className="row-desc">{tool.description}</div>
+                      </div>
+                      <ArrowUpRight size={15} className="row-arrow" />
+                    </FeatureRow>
+                  );
+                })}
+              </FeatureList>
+            )}
+            {idx === 2 && (
+              <UtilityStrip>
+                {group.tools.map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <UtilityItem key={tool.href} href={tool.href}>
+                      <span className="u-icon"><Icon size={16} /></span>
+                      <div>
+                        <div className="u-title">{tool.label} <ArrowUpRight size={12} style={{ opacity: 0.45 }} /></div>
+                        <div className="u-desc">{tool.description}</div>
+                      </div>
+                    </UtilityItem>
+                  );
+                })}
+              </UtilityStrip>
+            )}
           </Section>
         ))}
-
-        <Section>
-          <SectionHead>
-            <div>
-              <SectionTitle>Data sources, stated plainly</SectionTitle>
-              <SectionLead>
-                SEOGram is explicit about what it measures, what a provider supplies, and what is unavailable. That is the difference between a tool and a random number generator.
-              </SectionLead>
-            </div>
-          </SectionHead>
-          <CardCarousel>
-            <Panel>
-              <PanelHeader>
-                <div>
-                  <PanelTitle>Google PageSpeed Insights</PanelTitle>
-                  <PanelDescription>{providers.pagespeed.note}</PanelDescription>
-                </div>
-                <StatusPill $status={providerTone(providers.pagespeed.configured)}>
-                  {providers.pagespeed.configured ? 'Key connected' : 'Public quota'}
-                </StatusPill>
-              </PanelHeader>
-              <div style={{ fontSize: 11.5, lineHeight: 1.65, color: 'var(--seogram-secondary)' }}>
-                Lighthouse lab audits and Chrome UX Report field data, fetched server-side from Google’s official API. No key is exposed to the browser.
-              </div>
-            </Panel>
-            <Panel>
-              <PanelHeader>
-                <div>
-                  <PanelTitle>Google Autocomplete</PanelTitle>
-                  <PanelDescription>{providers.googleSuggest.note}</PanelDescription>
-                </div>
-                <StatusPill $status="pass">Free</StatusPill>
-              </PanelHeader>
-              <div style={{ fontSize: 11.5, lineHeight: 1.65, color: 'var(--seogram-secondary)' }}>
-                Real query completions for keyword discovery. These are suggestions, not search volume. Volume and difficulty require a provider.
-              </div>
-            </Panel>
-            <Panel>
-              <PanelHeader>
-                <div>
-                  <PanelTitle>DataForSEO</PanelTitle>
-                  <PanelDescription>{providers.dataforseo.note}</PanelDescription>
-                </div>
-                <StatusPill $status={providerTone(providers.dataforseo.configured)}>
-                  {providers.dataforseo.configured ? 'Connected' : 'Optional'}
-                </StatusPill>
-              </PanelHeader>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                {providers.dataforseo.features.map((feature) => (
-                  <Chip key={feature.label} $tone={feature.configured ? 'success' : 'neutral'}>{feature.label}</Chip>
-                ))}
-              </div>
-            </Panel>
-            <Panel>
-              <PanelHeader>
-                <div>
-                  <PanelTitle>Not integrated</PanelTitle>
-                  <PanelDescription>Proprietary authority and traffic indexes.</PanelDescription>
-                </div>
-                <StatusPill $status="info">Unavailable</StatusPill>
-              </PanelHeader>
-              <div style={{ display: 'grid', gap: 6 }}>
-                {[providers.moz, providers.ahrefs, providers.semrush].map((provider) => (
-                  <div key={provider.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 11, lineHeight: 1.5 }}>
-                    <span style={{ fontWeight: 600 }}>{provider.label}</span>
-                    <span style={{ color: 'var(--seogram-muted)', textAlign: 'right' }}>{provider.metrics.join(', ')}</span>
-                  </div>
-                ))}
-              </div>
-              <div style={{ marginTop: 8, fontSize: 10.5, lineHeight: 1.55, color: 'var(--seogram-muted)' }}>
-                Domain Authority, Domain Rating, Authority Score, and organic traffic estimates are never generated by SEOGram.
-              </div>
-            </Panel>
-          </CardCarousel>
-        </Section>
 
         <Section>
           <SectionHead>

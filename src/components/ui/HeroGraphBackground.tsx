@@ -31,7 +31,11 @@ const GraphSvg = styled.svg`
   width: 100%;
   height: 100%;
   min-width: 720px;
-  opacity: ${({ theme }) => (theme.mode === 'dark' ? 0.9 : 0.85)};
+  opacity: ${({ theme }) => (theme.mode === 'dark' ? 0.92 : 0.88)};
+  filter: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? 'drop-shadow(0 8px 18px rgba(139, 92, 246, 0.28))'
+      : 'drop-shadow(0 6px 14px rgba(139, 92, 246, 0.2))'};
 `;
 
 const BARS = [
@@ -50,6 +54,7 @@ const BARS = [
   { x: 904, h: 252 },
   { x: 976, h: 286 },
   { x: 1048, h: 320 },
+  { x: 1120, h: 356 },
 ];
 
 export function HeroGraphBackground() {
@@ -64,13 +69,13 @@ export function HeroGraphBackground() {
       >
         <defs>
           <linearGradient id="seogramHeroBarGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgb(255, 107, 53)" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="rgb(255, 107, 53)" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="rgb(255, 107, 53)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="rgb(255, 107, 53)" stopOpacity="0.05" />
           </linearGradient>
           <linearGradient id="seogramHeroLineGrad" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="rgb(255, 107, 53)" stopOpacity="0.08" />
-            <stop offset="50%" stopColor="rgb(255, 107, 53)" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="rgb(255, 107, 53)" stopOpacity="0.34" />
+            <stop offset="0%" stopColor="rgb(255, 107, 53)" stopOpacity="0.12" />
+            <stop offset="50%" stopColor="rgb(255, 107, 53)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="rgb(255, 107, 53)" stopOpacity="0.42" />
           </linearGradient>
         </defs>
 

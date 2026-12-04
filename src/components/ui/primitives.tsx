@@ -159,16 +159,38 @@ export interface ButtonProps extends SpaceProps, LayoutProps, BorderProps {
 }
 
 export const Button = styled.button.withConfig({ shouldForwardProp })<ButtonProps>`
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   font-weight: 500;
-  border-radius: 8px;
+  border-radius: 10px;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+  }
+
+  &:hover::after {
+    left: 140%;
+  }
 
   ${({ size = 'md' }) => {
     switch (size) {
@@ -392,9 +414,11 @@ export const Card = styled(Box).withConfig({ shouldForwardProp })<CardProps>`
             : 'rgba(255, 255, 255, 0.86)'} 0%,
       transparent 100%
     ),
+    radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.045) 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.045) 0%, transparent 55%),
     linear-gradient(to right, rgba(255, 107, 53, 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 107, 53, 0.055) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px, 24px 24px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
   background-position: 0 0;
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: 10px;
