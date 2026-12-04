@@ -13,6 +13,8 @@ export const GlobalStyle = createGlobalStyle`
     --seogram-secondary: ${({ theme }) => theme.colors.textSecondary};
     --seogram-muted: ${({ theme }) => theme.colors.textMuted};
     --seogram-primary: ${({ theme }) => theme.colors.primary};
+    --seogram-accent: rgb(255, 107, 53);
+    --seogram-accent-soft: rgba(255, 107, 53, 0.1);
     --seogram-inverse: ${({ theme }) => theme.colors.textInverse};
     --seogram-code-bg: ${({ theme }) => theme.colors.codeBg};
     --seogram-code-text: ${({ theme }) => theme.colors.codeText};
@@ -52,7 +54,7 @@ export const GlobalStyle = createGlobalStyle`
   h1, h2, h3, h4, h5, h6 {
     font-family: ${({ theme }) => theme.fonts.sans};
     color: inherit;
-    font-weight: 700;
+    font-weight: 500;
   }
 
   body {

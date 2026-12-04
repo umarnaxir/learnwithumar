@@ -381,10 +381,28 @@ export interface CardProps extends BoxProps {
 export const Card = styled(Box).withConfig({ shouldForwardProp })<CardProps>`
   background-color: ${({ theme, glass }) =>
     glass ? theme.colors.surfaceGlass : theme.colors.cardBg};
+  background-image:
+    radial-gradient(
+      ellipse 80% 75% at 50% 50%,
+      ${({ theme, glass }) =>
+        glass
+          ? theme.colors.surfaceGlass
+          : theme.mode === 'dark'
+            ? 'rgba(18, 18, 18, 0.82)'
+            : 'rgba(255, 255, 255, 0.86)'} 0%,
+      transparent 100%
+    ),
+    linear-gradient(to right, rgba(255, 107, 53, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 107, 53, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  background-position: 0 0;
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: 10px;
   padding: 20px;
-  box-shadow: ${({ theme }) => theme.shadows.card};
+  box-shadow: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? '0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+      : '0 8px 24px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)'};
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   ${({ glass }) =>

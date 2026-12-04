@@ -46,20 +46,21 @@ export const Eyebrow = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: ${({ theme }) => theme.fonts.sans};
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.textMuted};
+  color: rgb(255, 107, 53);
   margin-bottom: 14px;
 `;
 
 export const PageTitle = styled.h1`
-  font-family: ${({ theme }) => theme.fonts.display};
+  font-family: ${({ theme }) => theme.fonts.sans};
   font-size: clamp(36px, 5.5vw, 58px);
   line-height: 1.04;
   letter-spacing: -0.045em;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 16px;
   color: ${({ theme }) => theme.colors.text};
   max-width: 860px;
@@ -121,8 +122,19 @@ export const Panel = styled.section<{ $flush?: boolean }>`
     ${({ theme }) =>
     theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
   border-radius: 16px;
-  background: ${({ theme }) =>
-    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.78)' : 'rgba(255, 255, 255, 0.85)'};
+  background-color: ${({ theme }) =>
+    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.82)' : 'rgba(255, 255, 255, 0.88)'};
+  background-image:
+    radial-gradient(
+      ellipse 80% 75% at 50% 50%,
+      ${({ theme }) =>
+        theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.82)' : 'rgba(255, 255, 255, 0.86)'} 0%,
+      transparent 100%
+    ),
+    linear-gradient(to right, rgba(255, 107, 53, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 107, 53, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  background-position: 0 0;
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: ${({ theme }) =>
@@ -162,8 +174,9 @@ export const PanelHeader = styled.div`
 `;
 
 export const PanelTitle = styled.h2`
+  font-family: ${({ theme }) => theme.fonts.sans};
   font-size: 18px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: -0.015em;
   color: ${({ theme }) => theme.colors.text};
   margin: 0;
@@ -1323,8 +1336,23 @@ export const ToolLinkCard = styled(Link)`
     ${({ theme }) =>
       theme.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
   border-radius: 16px;
-  background: ${({ theme }) =>
-    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.78)' : 'rgba(255, 255, 255, 0.85)'};
+  background-color: ${({ theme }) =>
+    theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.82)' : 'rgba(255, 255, 255, 0.88)'};
+  background-image:
+    radial-gradient(
+      ellipse 80% 75% at 50% 55%,
+      ${({ theme }) =>
+        theme.mode === 'dark' ? 'rgba(16, 16, 16, 0.82)' : 'rgba(255, 255, 255, 0.86)'} 0%,
+      transparent 100%
+    ),
+    linear-gradient(to right, rgba(255, 107, 53, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 107, 53, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  background-position: 0 0;
+  box-shadow: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? '0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+      : '0 8px 24px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)'};
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   text-decoration: none;
@@ -1349,13 +1377,20 @@ export const ToolLinkCard = styled(Link)`
   }
 
   .title {
+    font-family: ${({ theme }) => theme.fonts.sans};
     font-size: 16.5px;
-    font-weight: 650;
+    font-weight: 500;
     letter-spacing: -0.015em;
     color: ${({ theme }) => theme.colors.text};
     display: flex;
     align-items: center;
     gap: 6px;
+  }
+
+  &:hover .icon {
+    border-color: rgba(255, 107, 53, 0.45);
+    color: rgb(255, 107, 53);
+    background: rgba(255, 107, 53, 0.08);
   }
 
   .desc {

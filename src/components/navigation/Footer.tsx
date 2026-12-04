@@ -6,10 +6,33 @@ import styled from 'styled-components';
 import { Box, Flex, Container, Text, Divider } from '@/components/ui/primitives';
 
 const FooterWrapper = styled.footer`
-  background-color: ${({ theme }) => theme.colors.background};
+  background-color: ${({ theme }) => (theme.mode === 'dark' ? '#0B0D14' : '#FFFFFF')};
+  background-image: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? `
+        radial-gradient(circle at 12% 20%, rgba(255, 107, 53, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 42% 85%, rgba(16, 185, 129, 0.09) 0%, transparent 48%),
+        radial-gradient(circle at 72% 25%, rgba(139, 92, 246, 0.12) 0%, transparent 46%),
+        radial-gradient(circle at 92% 80%, rgba(37, 99, 235, 0.18) 0%, transparent 50%)
+      `
+      : `
+        radial-gradient(circle at 12% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 42% 85%, rgba(16, 185, 129, 0.07) 0%, transparent 48%),
+        radial-gradient(circle at 72% 25%, rgba(139, 92, 246, 0.07) 0%, transparent 46%),
+        radial-gradient(circle at 92% 80%, rgba(59, 130, 246, 0.09) 0%, transparent 50%)
+      `};
   border-top: 1px solid ${({ theme }) => theme.colors.border};
-  padding: 44px 0 24px;
+  padding: 64px 0 36px;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   margin-top: auto;
+  font-family: ${({ theme }) => theme.fonts.sans};
+
+  @media (min-width: 1024px) {
+    padding: 84px 0 44px;
+  }
 `;
 
 const FooterGrid = styled.div`
@@ -22,15 +45,15 @@ const FooterGrid = styled.div`
   }
 
   @media (min-width: 1024px) {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 36px;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr;
+    gap: 28px;
   }
 `;
 
 const FooterHeading = styled.h4`
   font-family: ${({ theme }) => theme.fonts.sans};
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: ${({ theme }) => theme.colors.text};
@@ -47,13 +70,13 @@ const FooterLinkList = styled.ul`
 `;
 
 const FooterLink = styled(Link)`
-  font-size: 12px;
+  font-family: ${({ theme }) => theme.fonts.sans};
+  font-size: 12.5px;
   color: ${({ theme }) => theme.colors.textSecondary};
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, transform 0.15s ease;
 
   &:hover {
-    color: ${({ theme }) => theme.colors.text};
-    text-decoration: underline;
+    color: rgb(255, 107, 53);
   }
 `;
 
@@ -74,7 +97,7 @@ export function Footer() {
           {/* Brand Info */}
           <Box>
             <Flex alignItems="center" gap="6px" mb="10px">
-              <Text fontSize="15px" fontWeight="600" letterSpacing="-0.02em">
+              <Text fontSize="15px" fontWeight="500" letterSpacing="-0.02em">
                 Learn with Umar
               </Text>
             </Flex>
@@ -190,7 +213,29 @@ export function Footer() {
             </FooterLinkList>
           </Box>
 
-          {/* Column 3: Platform & Docs */}
+          {/* Column 3: SEOGram Toolkit */}
+          <Box>
+            <FooterHeading>SEOGram Toolkit</FooterHeading>
+            <FooterLinkList>
+              <li><FooterLink href="/seogram">SEOGram Home</FooterLink></li>
+              <li><FooterLink href="/seogram/audit">Website Audit</FooterLink></li>
+              <li><FooterLink href="/seogram/pagespeed">PageSpeed Insights</FooterLink></li>
+              <li><FooterLink href="/seogram/on-page">On-Page Analysis</FooterLink></li>
+              <li><FooterLink href="/seogram/local">Local SEO Audit</FooterLink></li>
+              <li><FooterLink href="/seogram/keywords">Keyword Research</FooterLink></li>
+              <li><FooterLink href="/seogram/backlinks">Backlink Analysis</FooterLink></li>
+              <li><FooterLink href="/seogram/domain">Domain Overview</FooterLink></li>
+              <li><FooterLink href="/seogram/competitors">Competitor Comparison</FooterLink></li>
+              <li><FooterLink href="/seogram/technical">Technical Tools</FooterLink></li>
+              <li><FooterLink href="/seogram/utilities">SEO Utilities</FooterLink></li>
+              <li><FooterLink href="/seogram/generators">Generators</FooterLink></li>
+              <li><FooterLink href="/seogram/reports">Saved Reports</FooterLink></li>
+              <li><FooterLink href="/seogram/learn">Learn SEO</FooterLink></li>
+              <li><FooterLink href="/seogram/how-to-use">How to Use</FooterLink></li>
+            </FooterLinkList>
+          </Box>
+
+          {/* Column 4: Platform & Docs */}
           <Box>
             <FooterHeading>Platform & Resources</FooterHeading>
             <FooterLinkList>
@@ -201,7 +246,10 @@ export function Footer() {
                 <FooterLink href="/docs">Global Documentation Hub</FooterLink>
               </li>
               <li>
-                <FooterLink href="/seogram">SEOGram — Free SEO Toolkit</FooterLink>
+                <FooterLink href="/assignments">Assignments & Practice</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/dashboard">Student Dashboard</FooterLink>
               </li>
               <li>
                 <FooterLink href="/about">About Learn with Umar</FooterLink>

@@ -4,24 +4,31 @@ import React from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { Box, Flex, Container, Button } from '@/components/ui/primitives';
+import { HeroGraphBackground } from '@/components/ui/HeroGraphBackground';
 import { ArrowRight } from 'lucide-react';
 
 const HeroWrapper = styled.section`
-  padding: 56px 0 36px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 380px;
+  padding: 56px 0 44px;
   background: ${({ theme }) =>
     theme.mode === 'dark'
       ? 'radial-gradient(circle at 50% 0%, rgba(30, 30, 30, 0.4) 0%, rgba(0, 0, 0, 1) 75%)'
       : 'radial-gradient(circle at 50% 0%, rgba(244, 244, 244, 0.6) 0%, rgba(255, 255, 255, 1) 75%)'};
 
   @media (min-width: 768px) {
-    padding: 72px 0 48px;
+    min-height: 450px;
+    padding: 64px 0 52px;
   }
 `;
 
 const HeroTitle = styled.h1`
   font-family: ${({ theme }) => theme.fonts.sans};
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: ${({ theme }) => theme.colors.text};
@@ -119,7 +126,8 @@ const MetricLabel = styled.div`
 export function HeroSection() {
   return (
     <HeroWrapper>
-      <Container>
+      <HeroGraphBackground />
+      <Container style={{ position: 'relative', zIndex: 1 }}>
         <Box textAlign="center" maxWidth="720px" mx="auto">
           {/* Title */}
           <HeroTitle>Learn. Build. Grow.</HeroTitle>

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import type { ProviderStatus } from '@/types/seogram';
 import { Container } from '@/components/ui/primitives';
+import { HeroGraphBackground } from '@/components/ui/HeroGraphBackground';
 import { CardCarousel } from '@/components/seogram/CardCarousel';
 import {
   Chip,
@@ -74,6 +75,8 @@ const TOOL_GROUPS = [
 ];
 
 const Hero = styled.section`
+  position: relative;
+  overflow: hidden;
   padding: 34px 0 26px;
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 
@@ -137,10 +140,10 @@ const SectionHead = styled.div`
 `;
 
 const SectionTitle = styled.h2`
-  font-family: ${({ theme }) => theme.fonts.display};
+  font-family: ${({ theme }) => theme.fonts.sans};
   font-size: clamp(22px, 3.2vw, 28px);
   letter-spacing: -0.035em;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0;
   color: ${({ theme }) => theme.colors.text};
 `;
@@ -211,7 +214,8 @@ export function SeoGramHomeClient({ providers }: { providers: ProviderStatus }) 
   return (
     <ToolPage>
       <Hero>
-        <Container>
+        <HeroGraphBackground />
+        <Container style={{ position: 'relative', zIndex: 1 }}>
           <HeroGrid>
             <div>
               <Eyebrow>SEOGram · Free SEO toolkit</Eyebrow>
