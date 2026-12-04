@@ -5,12 +5,57 @@ import styled from 'styled-components';
 
 const GraphBackdrop = styled.div`
   position: absolute;
-  inset: 0;
+  bottom: 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1040px, calc(100vw - 48px));
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.85) 65%, rgba(0, 0, 0, 1) 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.85) 65%, rgba(0, 0, 0, 1) 100%);
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.9) 14%,
+    rgba(0, 0, 0, 0.9) 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.9) 14%,
+    rgba(0, 0, 0, 0.9) 86%,
+    transparent 100%
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 65% at 45% 55%,
+      ${({ theme }) =>
+        theme.mode === 'dark' ? 'rgba(0, 0, 0, 0.72)' : 'rgba(255, 255, 255, 0.75)'} 0%,
+      transparent 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90px;
+    background: linear-gradient(
+      to top,
+      ${({ theme }) => theme.colors.background} 0%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
 `;
 
 const GridOverlay = styled.div`
@@ -30,7 +75,8 @@ const GraphSvg = styled.svg`
   bottom: 0;
   width: 100%;
   height: 100%;
-  min-width: 720px;
+  max-height: 580px;
+  min-width: 640px;
   opacity: ${({ theme }) => (theme.mode === 'dark' ? 0.92 : 0.88)};
   filter: ${({ theme }) =>
     theme.mode === 'dark'
@@ -51,10 +97,10 @@ const BARS = [
   { x: 688, h: 164 },
   { x: 760, h: 196 },
   { x: 832, h: 224 },
-  { x: 904, h: 252 },
-  { x: 976, h: 286 },
-  { x: 1048, h: 320 },
-  { x: 1120, h: 356 },
+  { x: 904, h: 276 },
+  { x: 976, h: 315 },
+  { x: 1048, h: 355 },
+  { x: 1120, h: 398 },
 ];
 
 export function HeroGraphBackground() {
@@ -106,6 +152,21 @@ export function HeroGraphBackground() {
           strokeLinejoin="round"
         />
       </GraphSvg>
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 'min(920px, calc(100% - 48px))',
+          height: '2px',
+          background:
+            'linear-gradient(90deg, transparent 0%, rgb(255, 107, 53) 32%, rgb(139, 92, 246) 68%, transparent 100%)',
+          opacity: 0.75,
+          zIndex: 2,
+          pointerEvents: 'none',
+        }}
+      />
     </GraphBackdrop>
   );
 }

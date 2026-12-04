@@ -7,8 +7,6 @@ import { Container } from '@/components/ui/primitives';
 const AboutWrapper = styled.section`
   padding: 64px 0;
   background-color: ${({ theme }) => theme.colors.background};
-  border-top: 1px solid ${({ theme }) => theme.colors.border};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 
   @media (min-width: 768px) {
     padding: 80px 0;

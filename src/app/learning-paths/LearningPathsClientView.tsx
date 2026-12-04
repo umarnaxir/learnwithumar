@@ -13,7 +13,6 @@ import { Code2, TrendingUp, ArrowRight } from 'lucide-react';
 const HeaderBanner = styled.section`
   padding: 44px 0 32px;
   background-color: ${({ theme }) => theme.colors.background};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
   text-align: center;
 `;
 

@@ -12,7 +12,7 @@ const HeroWrapper = styled.section`
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  min-height: 100vh;
+  min-height: 80vh;
   margin-top: -64px;
   padding: 120px 0 56px;
   background: ${({ theme }) =>
@@ -29,7 +29,7 @@ const HeroWrapper = styled.section`
       `};
 
   @media (min-width: 768px) {
-    min-height: 100vh;
+    min-height: 80vh;
     padding: 132px 0 72px;
   }
 `;

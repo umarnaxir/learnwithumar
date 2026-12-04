@@ -8,7 +8,6 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 const SectionWrapper = styled.section`
   padding: 48px 0;
   background-color: ${({ theme }) => theme.colors.background};
-  border-top: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
 const FAQContainer = styled(Box)`

@@ -12,21 +12,64 @@ import {
 } from 'lucide-react';
 
 const AboutHero = styled.section`
-  padding: 44px 0 32px;
-  background-color: ${({ theme }) => theme.colors.background};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  padding: 64px 0 40px;
+  background: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? `
+        radial-gradient(circle at 18% 20%, rgba(255, 107, 53, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 82% 25%, rgba(139, 92, 246, 0.14) 0%, transparent 52%),
+        #000000
+      `
+      : `
+        radial-gradient(circle at 18% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 52%),
+        radial-gradient(circle at 82% 25%, rgba(139, 92, 246, 0.08) 0%, transparent 54%),
+        #FFFFFF
+      `};
   text-align: center;
 `;
 
 const ContentGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
-  margin: 40px 0;
+  gap: 36px;
+  margin: 48px 0;
+  align-items: stretch;
 
   @media (min-width: 960px) {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: flex-start;
+    grid-template-columns: 1fr 1fr;
+  }
+`;
+
+const FounderImageWrap = styled.div`
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 107, 53, 0.28);
+  box-shadow: ${({ theme }) =>
+    theme.mode === 'dark'
+      ? '0 16px 40px rgba(0, 0, 0, 0.55)'
+      : '0 14px 36px rgba(0, 0, 0, 0.08)'};
+  min-height: 420px;
+  height: 100%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    max-height: 540px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+`;
+
+const PillarsGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 24px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
   }
 `;
 
@@ -43,8 +86,8 @@ export function AboutClientView() {
               </Badge>
               <h1
                 style={{
-                  fontSize: '24px',
-                  fontWeight: 600,
+                  fontSize: '28px',
+                  fontWeight: 500,
                   letterSpacing: '-0.025em',
                   marginBottom: '8px',
                 }}
@@ -61,27 +104,127 @@ export function AboutClientView() {
 
         <Container style={{ paddingBottom: '72px' }}>
           <ContentGrid>
-            {/* Main Narrative */}
-            <Box>
+            {/* Left Side: Large Founder Photo */}
+            <FounderImageWrap>
+              <img src="/umar-nazir.jpg" alt="Umar Nazir" />
+            </FounderImageWrap>
+
+            {/* Right Side: Detailed Story & Vision */}
+            <Flex flexDirection="column" justifyContent="center">
               <h2
                 style={{
-                  fontSize: '18px',
-                  fontWeight: 600,
+                  fontSize: '24px',
+                  fontWeight: 500,
                   letterSpacing: '-0.02em',
-                  marginBottom: '12px',
+                  marginBottom: '16px',
                 }}
               >
-                The Mentorship Vision
+                Who is Umar Nazir &amp; Why I Built This
               </h2>
-              <Text fontSize="13px" color="textSecondary" lineHeight="relaxed" mb="12px">
-                Most educational platforms fail students by reducing software
-                engineering to shallow syntax tutorials and digital marketing to
-                vanity social media metrics. When graduates enter real agency and
-                software development environments, they are stunned by the sheer gap
-                in expectations: Git branch management, production Docker builds,
-                relational database normal forms, Google algorithm crawl budgets,
-                and high-stake ad spend allocations.
+              <Text fontSize="15px" color="textSecondary" lineHeight="relaxed" mb="14px">
+                I&apos;m{' '}
+                <a
+                  href="https://umarnazir.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'rgb(255, 107, 53)', fontWeight: 500, textDecoration: 'none' }}
+                >
+                  Umar Nazir
+                </a>{' '}
+                — a Full Stack Web Developer, Digital Marketer, and SEO Strategist.
+                Over the years, I worked across production web applications,
+                technical SEO audits, and performance marketing campaigns.
               </Text>
+              <Text fontSize="15px" color="textSecondary" lineHeight="relaxed" mb="14px">
+                For a long time, I felt that we hadn&apos;t truly learned, seen, or
+                heard things the way they actually work in the real world. Most
+                platforms either teach shallow theory or lock useful tools behind
+                expensive paywalls, leaving learners unprepared for real execution.
+              </Text>
+              <Text fontSize="15px" color="textSecondary" lineHeight="relaxed" mb="18px">
+                So I decided to build something that is genuinely useful — a
+                single, practical ecosystem combining{' '}
+                <strong>Full Stack Web Development</strong>,{' '}
+                <strong>Digital Marketing</strong>, and <strong>SEOGram</strong>{' '}
+                (a free, transparent SEO toolkit). And this is just the beginning —
+                many more tools, labs, and learning modules are on the way.
+              </Text>
+              <Flex alignItems="center" gap="12px" flexWrap="wrap">
+                <Button
+                  as="a"
+                  href="https://umarnazir.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="primary"
+                  size="md"
+                >
+                  Visit Portfolio <ArrowRight size={14} />
+                </Button>
+                <Button as={Link} href="/seogram" variant="outline" size="md">
+                  Explore SEOGram
+                </Button>
+              </Flex>
+            </Flex>
+          </ContentGrid>
+
+          {/* Detailed Project Overview Below */}
+          <Box mt="48px">
+            <h2
+              style={{
+                fontSize: '22px',
+                fontWeight: 500,
+                letterSpacing: '-0.02em',
+                marginBottom: '10px',
+              }}
+            >
+              What This Platform Offers
+            </h2>
+            <Text fontSize="15px" color="textSecondary" lineHeight="relaxed" style={{ maxWidth: '720px' }}>
+              Designed as an all-in-one learning and execution hub for students,
+              developers, and marketers — with more capabilities continuously being added.
+            </Text>
+            <PillarsGrid>
+              <Card>
+                <h3 style={{ fontSize: '17px', fontWeight: 500, marginBottom: '8px' }}>
+                  SEOGram — Free SEO Toolkit
+                </h3>
+                <Text fontSize="14px" color="textSecondary" lineHeight="relaxed">
+                  Real website crawls, explainable scores, PageSpeed Insights,
+                  on-page &amp; local SEO audits, keyword research, technical
+                  diagnostics, and deployable generators — completely free.
+                </Text>
+              </Card>
+              <Card>
+                <h3 style={{ fontSize: '17px', fontWeight: 500, marginBottom: '8px' }}>
+                  Full Stack Web Development
+                </h3>
+                <Text fontSize="14px" color="textSecondary" lineHeight="relaxed">
+                  Documentation-first engineering tracks covering HTML, CSS,
+                  JavaScript, React, Next.js, Node.js, and PostgreSQL — built
+                  around real production architecture.
+                </Text>
+              </Card>
+              <Card>
+                <h3 style={{ fontSize: '17px', fontWeight: 500, marginBottom: '8px' }}>
+                  Digital Marketing &amp; Growth
+                </h3>
+                <Text fontSize="14px" color="textSecondary" lineHeight="relaxed">
+                  Practical training on Search Algorithms, Technical SEO, Google
+                  Ads, Meta Ads, Conversion Rate Optimization, and Analytics.
+                </Text>
+              </Card>
+              <Card>
+                <h3 style={{ fontSize: '17px', fontWeight: 500, marginBottom: '8px' }}>
+                  More Coming Soon
+                </h3>
+                <Text fontSize="14px" color="textSecondary" lineHeight="relaxed">
+                  We are actively expanding the platform with new interactive
+                  tools, real-world projects, and advanced modules to keep pace
+                  with modern engineering and marketing.
+                </Text>
+              </Card>
+            </PillarsGrid>
+          </Box>
               <Text fontSize="13px" color="textSecondary" lineHeight="relaxed" mb="16px">
                 <strong>Learn with Umar</strong> was founded to permanently bridge
                 this gap. Inspired by the clarity and precision of world-class
@@ -152,7 +295,6 @@ export function AboutClientView() {
                   </Flex>
                 </Card>
               </Box>
-            </Box>
 
             {/* Right Column: Platform Metrics & Callout */}
             <Box>
@@ -203,7 +345,6 @@ export function AboutClientView() {
                 </Button>
               </Card>
             </Box>
-          </ContentGrid>
         </Container>
       </main>
       <Footer />

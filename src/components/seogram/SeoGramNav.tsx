@@ -259,7 +259,7 @@ const ThemeToggleBtn = styled.button`
 `;
 
 const MoreWrapper = styled.div`
-  position: relative;
+  position: static;
   display: none;
 
   @media (min-width: 900px) {
@@ -268,14 +268,16 @@ const MoreWrapper = styled.div`
 `;
 
 const DropdownMenu = styled.div`
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 240px;
-  max-height: calc(100vh - 90px);
-  overflow-y: auto;
-  padding: 6px;
-  border-radius: 12px;
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1040px, calc(100vw - 48px));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
   background-color: ${({ theme }) => theme.colors.background};
   border: 1px solid ${({ theme }) => theme.colors.border};
   box-shadow: ${({ theme }) =>
@@ -566,7 +568,6 @@ export function SeoGramNav() {
                       {item.label}
                     </DropdownItem>
                   ))}
-                  <DropdownDivider />
                   <DropdownItem
                     href="/"
                     role="menuitem"

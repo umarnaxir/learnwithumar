@@ -15,7 +15,6 @@ import {
 const HubHeader = styled.section`
   padding: 40px 0 28px;
   background-color: ${({ theme }) => theme.colors.background};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
 const FilterTabs = styled(Flex)`
@@ -23,7 +22,6 @@ const FilterTabs = styled(Flex)`
   overflow-x: auto;
   padding: 12px 0 14px;
   margin-bottom: 24px;
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 

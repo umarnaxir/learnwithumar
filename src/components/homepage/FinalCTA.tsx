@@ -11,8 +11,6 @@ const CTAWrapper = styled.section`
   padding: 56px 0;
   background-color: ${({ theme }) => (theme.mode === 'dark' ? '#FFFFFF' : '#000000')};
   color: ${({ theme }) => (theme.mode === 'dark' ? '#000000' : '#FFFFFF')};
-  border-top: 1px solid ${({ theme }) => (theme.mode === 'dark' ? '#EAEAEA' : 'transparent')};
-  border-bottom: 1px solid ${({ theme }) => (theme.mode === 'dark' ? '#EAEAEA' : 'transparent')};
   text-align: center;
   transition: background-color 0.25s ease, color 0.25s ease;
 `;
